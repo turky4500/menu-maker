@@ -174,24 +174,23 @@ input[type=color] { width: 52px; height: 36px; border: 1px solid var(--line); bo
   <div class="spacer"></div>
   <button class="btn tabbtn" id="tab-edit">✏️ تحرير</button>
   <button class="btn tabbtn" id="tab-preview">👁️ معاينة</button>
-  <button class="btn primary" id="btn-print">🖨️ طباعة / حفظ PDF</button>
+  <button class="btn primary" id="btn-page">📄 تصدير صفحة العميل</button>
+  <button class="btn" id="btn-print">🖨️ طباعة / حفظ PDF</button>
   <button class="btn" id="btn-qr">▦ باركود QR</button>
-  <button class="btn" id="btn-export">⬇️ تصدير نسخة</button>
   <button class="btn" id="btn-import-lbl" onclick="document.getElementById('import-file').click()">⬆️ استيراد</button>
-  <input type="file" id="import-file" accept="application/json" hidden>
+  <input type="file" id="import-file" accept=".json,.html,text/html,application/json" hidden>
   <button class="btn danger" id="btn-new">منيو جديد</button>
 </header>
 
 <main class="wrap">
   <section class="pane editor active" id="pane-edit">
     <div class="hint">
-      <b>طريقة الاستخدام:</b>
-      ١) عدّل بيانات المحل والألوان والشعار.
-      ٢) أضف الأقسام والأصناف والأسعار، وارفع صورة لكل قسم إذا حبيت.
-      ٣) كل تعديل ينحفظ تلقائياً في جهازك.
-      ٤) زر <b>طباعة / حفظ PDF</b> يعطيك ملف جاهز للطباعة.
-      ٥) زر <b>باركود QR</b> يولّد رمز لأي رابط (رابط المنيو الرقمي أو الواتساب) وتنزله صورة.
-      <br>زر <b>تصدير نسخة</b> ينزّل ملف احتياطي، و<b>استيراد</b> يرجعه في أي جهاز ثاني.
+      <b>دورة العمل لكل عميل:</b>
+      ١) صمّم المنيو: بيانات المحل، الألوان، الشعار، الأقسام والأصناف والصور.
+      ٢) اضغط <b>تصدير صفحة العميل</b>: ينزّل ملف صفحة مستقل للعميل (بدون أي شعارات أو جهات).
+      ٣) ارفع الملف في مستودعك داخل مجلد <b>menus</b> (من موقع قت هب: Add file ← Upload files ← اكتب اسم الملف <span dir="ltr">menus/اسم-العميل.html</span> ← Commit). بعد دقيقة تفتح الصفحة على رابطها.
+      ٤) اضغط <b>باركود QR</b>: الرابط يتعبّى تلقائياً بعد التصدير، ولّد الرمز ونزّله PNG واطبعه للعميل.
+      ٥) العميل طلب تعديل مستقبلاً؟ نزّل ملفه من المستودع، اضغط <b>استيراد</b> هنا واختره، عدّل، صدّر، وارفعه مكان القديم — نفس الرابط ونفس الباركود يشتغلون.
       <br><button class="small-btn" id="btn-sample">↩️ استعادة نموذج "ولعت نار" التجريبي</button>
     </div>
 
@@ -229,33 +228,21 @@ input[type=color] { width: 52px; height: 36px; border: 1px solid var(--line); bo
   </section>
 
   <section class="pane preview" id="pane-preview">
-    <div class="menu-sheet" id="sheet">
-      <div class="hero" id="p-hero">
-        <img class="logo" id="p-logo" style="display:none" alt="">
-        <div class="name" id="p-name"></div>
-        <div class="tag" id="p-tag"></div>
-        <div class="meta" id="p-meta"></div>
-      </div>
-      <div class="cats" id="p-cats"></div>
-      <div class="foot">
-        <div id="p-note"></div>
-        <div class="ph" id="p-phone"></div>
-      </div>
-    </div>
+    <div id="sheet-host"><div class="menu-sheet" id="sheet"></div></div>
   </section>
 </main>
 
 <div class="modal-bg" id="qr-modal">
   <div class="modal">
     <h3>▦ توليد باركود QR</h3>
-    <input type="url" id="qr-url" placeholder="رابط المنيو أو الواتساب (https://...)">
+    <input type="url" id="qr-url" placeholder="رابط صفحة المنيو (https://...)">
     <div class="mrow"><button class="mbtn go" id="qr-gen">توليد الرمز</button></div>
     <div id="qr-stage"></div>
     <div class="mrow">
       <button class="mbtn dl" id="qr-dl" style="display:none">⬇️ تحميل PNG للطباعة</button>
       <button class="mbtn close" id="qr-close">إغلاق</button>
     </div>
-    <div class="qr-note">اطبع الرمز على طاولة المحل أو الاستاند: الزبون يمسحه بكاميرا جواله ويفتح الرابط فوراً.</div>
+    <div class="qr-note">بعد ما تصدّر صفحة العميل، رابطها يتعبّى هنا تلقائياً. اطبع الرمز على طاولة المحل أو الاستاند: الزبون يمسحه بكاميرا جواله وتفتح صفحة المنيو فوراً.</div>
   </div>
 </div>
 
@@ -264,6 +251,7 @@ input[type=color] { width: 52px; height: 36px; border: 1px solid var(--line); bo
 'use strict';
 /* ================= state ================= */
 const LS_KEY = 'menu-maker-state-v1';
+const PAGES_BASE = 'https://turky4500.github.io/menu-maker/menus/';
 let uidC = 1;
 const uid = () => 'id' + (uidC++) + '-' + Math.random().toString(36).slice(2, 7);
 
@@ -751,12 +739,120 @@ function save() {
   }, 350);
 }
 
-/* ================= helpers ================= */
-const $ = id => document.getElementById(id);
+/*__EXPORTER_START__*/
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 function hexToRgb(h) { h = h.replace('#',''); return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)]; }
 function rgbToHex(r,g,b) { return '#' + [r,g,b].map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2,'0')).join(''); }
-function shade(hex, f) { const [r,g,b] = hexToRgb(hex); return rgbToHex(r*f, g*f, b*f); }
-function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function shade(hex, f) { const a = hexToRgb(hex); return rgbToHex(a[0]*f, a[1]*f, a[2]*f); }
+
+/* The menu's own CSS — used as-is in the exported client page (neutral, no branding). */
+const MENU_CSS = `
+:root { --primary: __PRIMARY__; --accent: __ACCENT__; --muted: #8a7f76; --line: #e6ded4; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: 'Tajwal', 'Segoe UI', Tahoma, sans-serif; background: #f4f1ec; color: #241f1c; }
+.page { padding: 16px; }
+.menu-sheet {
+  background: #fffdf8; border-radius: 18px; border: 1px solid var(--line);
+  padding: 18px; max-width: 760px; margin: 0 auto;
+  box-shadow: 0 4px 24px rgba(60,40,20,.08);
+}
+.hero {
+  border-radius: 16px; padding: 30px 20px 24px; text-align: center; color: #fff7ee;
+  border: 1px solid rgba(255,200,120,.25); margin-bottom: 16px;
+}
+.hero .logo { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; border: 3px solid rgba(255,255,255,.6); margin-bottom: 8px; }
+.hero .name { font-size: 38px; font-weight: 800; text-shadow: 0 2px 10px rgba(0,0,0,.45); }
+.hero .tag { font-size: 15px; margin-top: 6px; color: #ffe9c9; }
+.hero .meta { font-size: 13px; margin-top: 10px; color: #f3d9b8; opacity: .9; }
+.cat { margin-bottom: 16px; }
+.cat .cat-title {
+  font-size: 20px; font-weight: 800; color: var(--primary);
+  border-bottom: 2px solid var(--accent); display: inline-block;
+  padding-bottom: 3px; margin-bottom: 10px;
+}
+.cat .cat-photo { width: 100%; border-radius: 12px; margin-bottom: 10px; display: block; }
+.it { display: flex; align-items: baseline; gap: 8px; padding: 7px 2px; border-bottom: 1px dashed var(--line); }
+.it:last-child { border-bottom: none; }
+.it .nm { font-weight: 700; font-size: 15.5px; }
+.it .dt { color: var(--muted); font-size: 13px; flex: 1; }
+.it .pr { color: var(--primary); font-weight: 800; font-size: 15.5px; white-space: nowrap; }
+.foot { text-align: center; color: var(--muted); font-size: 12.5px; margin-top: 14px; line-height: 1.8; }
+.foot .ph { font-weight: 800; color: var(--primary); font-size: 15px; }
+@media print {
+  @page { size: A4; margin: 11mm; }
+  body { background: #fff; }
+  .page { padding: 0; }
+  .menu-sheet { border: none; box-shadow: none; padding: 0; border-radius: 0; max-width: none; }
+  .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 22px 14px 18px; }
+  .hero .name { font-size: 30px; }
+  .cats { column-count: 2; column-gap: 9mm; }
+  .cat { break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .it { padding: 4.5px 2px; }
+  .it .nm, .it .pr { font-size: 12.5px; }
+  .it .dt { font-size: 11px; }
+  .cat .cat-title { font-size: 15.5px; margin-bottom: 5px; }
+}
+`;
+
+/* Builds the menu's inner HTML (hero + categories + footer) from a state object. */
+function renderMenuHTML(st) {
+  const c = st.colors || { primary: '#7c2b33', accent: '#e6a04c' };
+  let h = '';
+  h += '<div class="hero" style="background:linear-gradient(135deg,' + shade(c.primary, 0.5) + ' 0%,' + c.primary + ' 55%,' + shade(c.primary, 0.75) + ' 100%)">';
+  if (st.logo) h += '<img class="logo" src="' + st.logo + '" alt="">';
+  h += '<div class="name" style="color:' + c.accent + '">' + esc(st.name) + '</div>';
+  if (st.tagline) h += '<div class="tag">' + esc(st.tagline) + '</div>';
+  const meta = [st.address, st.phone].filter(Boolean).join(' · ');
+  if (meta) h += '<div class="meta">' + esc(meta) + '</div>';
+  h += '</div>';
+  h += '<div class="cats">';
+  for (const cat of (st.categories || [])) {
+    h += '<div class="cat"><div class="cat-title">' + esc(cat.title) + '</div>';
+    if (cat.photo) h += '<img class="cat-photo" src="' + cat.photo + '" alt="">';
+    for (const it of (cat.items || [])) {
+      if (!it.name && !it.price) continue;
+      h += '<div class="it"><span class="nm">' + esc(it.name) + '</span>' +
+           '<span class="dt">' + esc(it.detail || '') + '</span>' +
+           '<span class="pr">' + esc(it.price) + '</span></div>';
+    }
+    h += '</div>';
+  }
+  h += '</div>';
+  h += '<div class="foot">';
+  if (st.note) h += '<div>' + esc(st.note) + '</div>';
+  if (st.phone) h += '<div class="ph">للطلب: ' + esc(st.phone) + '</div>';
+  h += '</div>';
+  return h;
+}
+
+/* Builds the complete standalone client page: menu only, no branding, with the
+   editable data embedded so it can be re-imported into the editor later. */
+function buildClientPage(st) {
+  const c = st.colors || { primary: '#7c2b33', accent: '#e6a04c' };
+  const css = MENU_CSS.split('__PRIMARY__').join(c.primary).split('__ACCENT__').join(c.accent);
+  const data = JSON.stringify(st).replace(/<\//g, '<\\/');
+  return '<!doctype html>\n<html lang="ar" dir="rtl">\n<head>\n<meta charset="utf-8">\n' +
+    '<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
+    '<title>' + esc(st.name || 'المنيو') + '</title>\n' +
+    '<link rel="preconnect" href="https://fonts.googleapis.com">\n' +
+    '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n' +
+    '<link href="https://fonts.googleapis.com/css2?family=Tajwal:wght@400;500;700;800&display=swap" rel="stylesheet">\n' +
+    '<style>' + css + '</style>\n</head>\n<body>\n<div class="page"><div class="menu-sheet">' +
+    renderMenuHTML(st) +
+    '</div></div>\n<script type="application/json" id="menu-data">' + data + '</scr' + 'ipt>\n</body>\n</html>\n';
+}
+
+/* Extracts the embedded editable state from an exported client page. */
+function stateFromClientPage(text) {
+  const m = text.match(/<script type="application\/json" id="menu-data">([\s\S]*?)<\/script>/);
+  if (!m) return null;
+  return JSON.parse(m[1].replace(/<\\\//g, '</'));
+}
+/*__EXPORTER_END__*/
+
+/* ================= helpers ================= */
+const $ = id => document.getElementById(id);
 
 function fileToDataURL(file, maxDim, done) {
   const url = URL.createObjectURL(file);
@@ -774,39 +870,21 @@ function fileToDataURL(file, maxDim, done) {
   img.src = url;
 }
 
+function downloadText(text, filename, mime) {
+  const blob = new Blob([text], { type: mime });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+
 /* ================= preview ================= */
 function renderPreview() {
   const c = state.colors || { primary: '#7c2b33', accent: '#e6a04c' };
   document.documentElement.style.setProperty('--primary', c.primary);
   document.documentElement.style.setProperty('--accent', c.accent);
-  const hero = $('p-hero');
-  hero.style.background = 'linear-gradient(135deg,' + shade(c.primary, 0.5) + ' 0%,' + c.primary + ' 55%,' + shade(c.primary, 0.75) + ' 100%)';
-  $('p-name').textContent = state.name || '';
-  $('p-name').style.color = c.accent;
-  $('p-tag').textContent = state.tagline || '';
-  const meta = [state.address, state.phone].filter(Boolean).join(' · ');
-  $('p-meta').textContent = meta;
-  const lg = $('p-logo');
-  if (state.logo) { lg.src = state.logo; lg.style.display = ''; } else { lg.style.display = 'none'; }
-
-  const host = $('p-cats');
-  host.innerHTML = '';
-  for (const cat of state.categories) {
-    const div = document.createElement('div');
-    div.className = 'cat';
-    let h = '<div class="cat-title">' + esc(cat.title) + '</div>';
-    if (cat.photo) h += '<img class="cat-photo" src="' + cat.photo + '" alt="">';
-    for (const it of cat.items) {
-      if (!it.name && !it.price) continue;
-      h += '<div class="it"><span class="nm">' + esc(it.name) + '</span>' +
-           (it.detail ? '<span class="dt">' + esc(it.detail) + '</span>' : '<span class="dt"></span>') +
-           '<span class="pr">' + esc(it.price) + '</span></div>';
-    }
-    div.innerHTML = h;
-    host.appendChild(div);
-  }
-  $('p-note').textContent = state.note || '';
-  $('p-phone').textContent = state.phone ? ('للطلب: ' + state.phone) : '';
+  $('sheet').innerHTML = renderMenuHTML(state);
 }
 
 /* ================= editor ================= */
@@ -826,7 +904,7 @@ function fillShopFields() {
 function renderCatsEditor() {
   const host = $('cats-edit');
   host.innerHTML = '';
-  state.categories.forEach((cat, ci) => {
+  state.categories.forEach((cat) => {
     const box = document.createElement('div');
     box.className = 'cat-edit';
     box.dataset.cid = cat.id;
@@ -920,37 +998,48 @@ $('logo-file').addEventListener('change', e => {
 });
 $('logo-del').addEventListener('click', () => { state.logo = ''; fillShopFields(); renderPreview(); save(); });
 
-/* ================= actions ================= */
-$('btn-print').addEventListener('click', () => window.print());
+/* ================= export client page ================= */
+function suggestSlug() {
+  const s = (state.name || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  return s || 'menu';
+}
 
-$('btn-export').addEventListener('click', () => {
-  const blob = new Blob([JSON.stringify(state, null, 1)], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = (state.name || 'menu') + '-backup.json';
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+$('btn-page').addEventListener('click', () => {
+  let slug = prompt('اسم ملف الصفحة بالإنجليزي بدون مسافات، مثال: walat-nar\n(بيكون رابط العميل: ' + PAGES_BASE + 'اسم-الملف.html)', suggestSlug());
+  if (slug === null) return;
+  slug = slug.trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '') || 'menu';
+  downloadText(buildClientPage(state), slug + '.html', 'text/html');
+  $('qr-url').value = PAGES_BASE + slug + '.html';
+  alert('نزّلنا صفحة العميل: ' + slug + '.html\n\nالخطوة التالية: ارفعها في مستودعك داخل مجلد menus (من موقع قت هب: Add file ← Upload files ← اكتب menus/' + slug + '.html في خانة الاسم ← Commit).\n\nبعد دقيقة من الرفع افتح زر "باركود QR" — الرابط معبّى وجاهز للتوليد.');
 });
 
+/* ================= import (backup JSON or exported client page) ================= */
 $('import-file').addEventListener('change', e => {
   const f = e.target.files[0];
   if (!f) return;
   const r = new FileReader();
   r.onload = () => {
     try {
-      const obj = JSON.parse(r.result);
+      const text = String(r.result);
+      let obj = null;
+      if (text.indexOf('id="menu-data"') !== -1) obj = stateFromClientPage(text);
+      else obj = JSON.parse(text);
       if (!obj || !Array.isArray(obj.categories)) throw 0;
       state = obj;
       if (!state.colors) state.colors = { primary: '#7c2b33', accent: '#e6a04c' };
       fillShopFields(); renderCatsEditor(); renderPreview(); save();
-    } catch (err) { alert('الملف غير صالح. تأكد أنه ملف نسخة احتياطية من صانع المنيو.'); }
+      alert('تم الاستيراد — عدّل براحتك ثم صدّر صفحة العميل من جديد.');
+    } catch (err) { alert('الملف غير صالح. اختر ملف صفحة عميل مصدّر من صانع المنيو.'); }
   };
   r.readAsText(f);
   e.target.value = '';
 });
 
+/* ================= other actions ================= */
+$('btn-print').addEventListener('click', () => window.print());
+
 $('btn-new').addEventListener('click', () => {
-  if (confirm('بدء منيو جديد فارغ؟ (المنيو الحالي ينحذف، خذ نسخة تصدير أولاً إذا تبغاه)')) {
+  if (confirm('بدء منيو جديد فارغ؟ (المحتوى الحالي ينحذف من هنا فقط، ملفات عملائك المصدّرة تبقى في المستودع)')) {
     state = BLANK();
     fillShopFields(); renderCatsEditor(); renderPreview(); save();
   }
@@ -979,7 +1068,7 @@ $('qr-modal').addEventListener('click', e => { if (e.target === $('qr-modal')) $
 
 $('qr-gen').addEventListener('click', () => {
   const url = $('qr-url').value.trim();
-  if (!url) { alert('اكتب الرابط أولاً'); return; }
+  if (!url) { alert('اكتب الرابط أولاً (أو صدّر صفحة العميل وهو يتعبّى تلقائياً)'); return; }
   const stage = $('qr-stage');
   stage.innerHTML = '';
   new QRCode(stage, { text: url, width: 512, height: 512, colorDark: '#1a1a1a', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.H });
@@ -1000,8 +1089,8 @@ $('qr-dl').addEventListener('click', () => {
   a.click();
 });
 
-/* prefill QR with sample menu link if this is the sample */
-if (state.name === 'ولعت نار') $('qr-url').value = 'https://files.instinct.com/n4j1747k8qn8';
+/* prefill QR with the sample client's hosted page */
+if (state.name === 'ولعت نار') $('qr-url').value = PAGES_BASE + 'walat-nar.html';
 
 /* ================= init ================= */
 fillShopFields();
