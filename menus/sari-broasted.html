@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مطعم ساري البروستد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajwal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root { --primary: #b3271e; --accent: #f5c518; --muted: #8a7f76; --line: #e6ded4; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: 'Tajwal', 'Segoe UI', Tahoma, sans-serif; background: #f4f1ec; color: #241f1c; }
+.page { padding: 16px; }
+.menu-sheet {
+  background: #fffdf8; border-radius: 18px; border: 1px solid var(--line);
+  padding: 18px; max-width: 760px; margin: 0 auto;
+  box-shadow: 0 4px 24px rgba(60,40,20,.08);
+}
+.hero {
+  border-radius: 16px; padding: 30px 20px 24px; text-align: center; color: #fff7ee;
+  border: 1px solid rgba(255,200,120,.25); margin-bottom: 16px;
+}
+.hero .logo { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; border: 3px solid rgba(255,255,255,.6); margin-bottom: 8px; }
+.hero .name { font-size: 38px; font-weight: 800; text-shadow: 0 2px 10px rgba(0,0,0,.45); }
+.hero .tag { font-size: 15px; margin-top: 6px; color: #ffe9c9; }
+.hero .meta { font-size: 13px; margin-top: 10px; color: #f3d9b8; opacity: .9; }
+.cat { margin-bottom: 16px; }
+.cat .cat-title {
+  font-size: 20px; font-weight: 800; color: var(--primary);
+  border-bottom: 2px solid var(--accent); display: inline-block;
+  padding-bottom: 3px; margin-bottom: 10px;
+}
+.cat .cat-photo { width: 100%; border-radius: 12px; margin-bottom: 10px; display: block; }
+.it { display: flex; align-items: baseline; gap: 8px; padding: 7px 2px; border-bottom: 1px dashed var(--line); }
+.it:last-child { border-bottom: none; }
+.it .nm { font-weight: 700; font-size: 15.5px; }
+.it .dt { color: var(--muted); font-size: 13px; flex: 1; }
+.it .pr { color: var(--primary); font-weight: 800; font-size: 15.5px; white-space: nowrap; }
+.foot { text-align: center; color: var(--muted); font-size: 12.5px; margin-top: 14px; line-height: 1.8; }
+.foot .ph { font-weight: 800; color: var(--primary); font-size: 15px; }
+@media print {
+  @page { size: A4; margin: 11mm; }
+  body { background: #fff; }
+  .page { padding: 0; }
+  .menu-sheet { border: none; box-shadow: none; padding: 0; border-radius: 0; max-width: none; }
+  .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 22px 14px 18px; }
+  .hero .name { font-size: 30px; }
+  .cats { column-count: 2; column-gap: 9mm; }
+  .cat { break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .it { padding: 4.5px 2px; }
+  .it .nm, .it .pr { font-size: 12.5px; }
+  .it .dt { font-size: 11px; }
+  .cat .cat-title { font-size: 15.5px; margin-bottom: 5px; }
+}
+</style>
+</head>
+<body>
+<div class="page"><div class="menu-sheet"><div class="hero" style="background:linear-gradient(135deg,#5a140f 0%,#b3271e 55%,#861d17 100%)"><div class="name" style="color:#f5c518">مطعم ساري البروستد</div><div class="tag">بروستد · برجر · سندوتشات</div><div class="meta">محمد رشيد رضا، العزيزية، الرياض · 0541083274</div></div><div class="cats"><div class="cat"><div class="cat-title">السندوتشات (صغير / كبير)</div><div class="it"><span class="nm">دجاج فيليه حراق</span><span class="dt"></span><span class="pr">8 / 10 ر.س</span></div><div class="it"><span class="nm">دجاج فيليه</span><span class="dt"></span><span class="pr">8 / 10 ر.س</span></div><div class="it"><span class="nm">أصابع الدجاج والجبن</span><span class="dt"></span><span class="pr">8 / 10 ر.س</span></div><div class="it"><span class="nm">نقانق دجاج</span><span class="dt"></span><span class="pr">8 / 10 ر.س</span></div><div class="it"><span class="nm">كباب لحم</span><span class="dt"></span><span class="pr">9 / 12 ر.س</span></div><div class="it"><span class="nm">كباب دجاج</span><span class="dt"></span><span class="pr">9 / 12 ر.س</span></div><div class="it"><span class="nm">فيليه الدجاج الشهي (زينج)</span><span class="dt"></span><span class="pr">10 / 12 ر.س</span></div><div class="it"><span class="nm">سمك</span><span class="dt"></span><span class="pr">9 / 12 ر.س</span></div><div class="it"><span class="nm">أصابع سمك</span><span class="dt"></span><span class="pr">8 / 10 ر.س</span></div><div class="it"><span class="nm">روبيان</span><span class="dt"></span><span class="pr">9 / 12 ر.س</span></div></div><div class="cat"><div class="cat-title">البرجر</div><div class="it"><span class="nm">برجر دجاج</span><span class="dt"></span><span class="pr">7 ر.س</span></div><div class="it"><span class="nm">برجر لحم بقري</span><span class="dt"></span><span class="pr">7 ر.س</span></div><div class="it"><span class="nm">برجر سمك</span><span class="dt"></span><span class="pr">8 ر.س</span></div><div class="it"><span class="nm">برجر زنجر</span><span class="dt"></span><span class="pr">10 ر.س</span></div><div class="it"><span class="nm">برجر روبيان</span><span class="dt"></span><span class="pr">8 ر.س</span></div><div class="it"><span class="nm">برجر كينج (دجاج / لحم)</span><span class="dt"></span><span class="pr">12 ر.س</span></div><div class="it"><span class="nm">برجر كينج زنجر</span><span class="dt"></span><span class="pr">15 ر.س</span></div><div class="it"><span class="nm">برجر كينج سمك</span><span class="dt"></span><span class="pr">13 ر.س</span></div></div><div class="cat"><div class="cat-title">الإضافات</div><div class="it"><span class="nm">صحن بطاطس</span><span class="dt"></span><span class="pr">صغير 3 · وسط 5 · كبير 10 ر.س</span></div><div class="it"><span class="nm">صحن ثوم / فلفل / كاتشب</span><span class="dt"></span><span class="pr">1 ر.س</span></div></div></div><div class="foot"><div>الأصناف والأسعار من لوحة المنيو المنشورة في قوقل ماب — نموذج تجريبي يُراجع مع المحل.</div><div class="ph">للطلب: 0541083274</div></div></div></div>
+<script type="application/json" id="menu-data">{"name":"مطعم ساري البروستد","tagline":"بروستد · برجر · سندوتشات","phone":"0541083274","address":"محمد رشيد رضا، العزيزية، الرياض","note":"الأصناف والأسعار من لوحة المنيو المنشورة في قوقل ماب — نموذج تجريبي يُراجع مع المحل.","colors":{"primary":"#b3271e","accent":"#f5c518"},"logo":"","categories":[{"title":"السندوتشات (صغير / كبير)","photo":"","items":[{"name":"دجاج فيليه حراق","detail":"","price":"8 / 10 ر.س","id":"i2"},{"name":"دجاج فيليه","detail":"","price":"8 / 10 ر.س","id":"i3"},{"name":"أصابع الدجاج والجبن","detail":"","price":"8 / 10 ر.س","id":"i4"},{"name":"نقانق دجاج","detail":"","price":"8 / 10 ر.س","id":"i5"},{"name":"كباب لحم","detail":"","price":"9 / 12 ر.س","id":"i6"},{"name":"كباب دجاج","detail":"","price":"9 / 12 ر.س","id":"i7"},{"name":"فيليه الدجاج الشهي (زينج)","detail":"","price":"10 / 12 ر.س","id":"i8"},{"name":"سمك","detail":"","price":"9 / 12 ر.س","id":"i9"},{"name":"أصابع سمك","detail":"","price":"8 / 10 ر.س","id":"i10"},{"name":"روبيان","detail":"","price":"9 / 12 ر.س","id":"i11"}],"id":"c1"},{"title":"البرجر","photo":"","items":[{"name":"برجر دجاج","detail":"","price":"7 ر.س","id":"i13"},{"name":"برجر لحم بقري","detail":"","price":"7 ر.س","id":"i14"},{"name":"برجر سمك","detail":"","price":"8 ر.س","id":"i15"},{"name":"برجر زنجر","detail":"","price":"10 ر.س","id":"i16"},{"name":"برجر روبيان","detail":"","price":"8 ر.س","id":"i17"},{"name":"برجر كينج (دجاج / لحم)","detail":"","price":"12 ر.س","id":"i18"},{"name":"برجر كينج زنجر","detail":"","price":"15 ر.س","id":"i19"},{"name":"برجر كينج سمك","detail":"","price":"13 ر.س","id":"i20"}],"id":"c12"},{"title":"الإضافات","photo":"","items":[{"name":"صحن بطاطس","detail":"","price":"صغير 3 · وسط 5 · كبير 10 ر.س","id":"i22"},{"name":"صحن ثوم / فلفل / كاتشب","detail":"","price":"1 ر.س","id":"i23"}],"id":"c21"}]}</script>
+</body>
+</html>

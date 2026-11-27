@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مطعم شروق المدينة البخاري</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajwal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root { --primary: #8c2f27; --accent: #d4a437; --muted: #8a7f76; --line: #e6ded4; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: 'Tajwal', 'Segoe UI', Tahoma, sans-serif; background: #f4f1ec; color: #241f1c; }
+.page { padding: 16px; }
+.menu-sheet {
+  background: #fffdf8; border-radius: 18px; border: 1px solid var(--line);
+  padding: 18px; max-width: 760px; margin: 0 auto;
+  box-shadow: 0 4px 24px rgba(60,40,20,.08);
+}
+.hero {
+  border-radius: 16px; padding: 30px 20px 24px; text-align: center; color: #fff7ee;
+  border: 1px solid rgba(255,200,120,.25); margin-bottom: 16px;
+}
+.hero .logo { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; border: 3px solid rgba(255,255,255,.6); margin-bottom: 8px; }
+.hero .name { font-size: 38px; font-weight: 800; text-shadow: 0 2px 10px rgba(0,0,0,.45); }
+.hero .tag { font-size: 15px; margin-top: 6px; color: #ffe9c9; }
+.hero .meta { font-size: 13px; margin-top: 10px; color: #f3d9b8; opacity: .9; }
+.cat { margin-bottom: 16px; }
+.cat .cat-title {
+  font-size: 20px; font-weight: 800; color: var(--primary);
+  border-bottom: 2px solid var(--accent); display: inline-block;
+  padding-bottom: 3px; margin-bottom: 10px;
+}
+.cat .cat-photo { width: 100%; border-radius: 12px; margin-bottom: 10px; display: block; }
+.it { display: flex; align-items: baseline; gap: 8px; padding: 7px 2px; border-bottom: 1px dashed var(--line); }
+.it:last-child { border-bottom: none; }
+.it .nm { font-weight: 700; font-size: 15.5px; }
+.it .dt { color: var(--muted); font-size: 13px; flex: 1; }
+.it .pr { color: var(--primary); font-weight: 800; font-size: 15.5px; white-space: nowrap; }
+.foot { text-align: center; color: var(--muted); font-size: 12.5px; margin-top: 14px; line-height: 1.8; }
+.foot .ph { font-weight: 800; color: var(--primary); font-size: 15px; }
+@media print {
+  @page { size: A4; margin: 11mm; }
+  body { background: #fff; }
+  .page { padding: 0; }
+  .menu-sheet { border: none; box-shadow: none; padding: 0; border-radius: 0; max-width: none; }
+  .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 22px 14px 18px; }
+  .hero .name { font-size: 30px; }
+  .cats { column-count: 2; column-gap: 9mm; }
+  .cat { break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .it { padding: 4.5px 2px; }
+  .it .nm, .it .pr { font-size: 12.5px; }
+  .it .dt { font-size: 11px; }
+  .cat .cat-title { font-size: 15.5px; margin-bottom: 5px; }
+}
+</style>
+</head>
+<body>
+<div class="page"><div class="menu-sheet"><div class="hero" style="background:linear-gradient(135deg,#461814 0%,#8c2f27 55%,#69231d 100%)"><div class="name" style="color:#d4a437">مطعم شروق المدينة البخاري</div><div class="tag">بخاري · شواية · مضغوط · مشويات</div><div class="meta">طريق العزيزية الفرعي، العزيزية، الرياض · 0112137788</div></div><div class="cats"><div class="cat"><div class="cat-title">الشواية</div><div class="it"><span class="nm">دجاج شواية مع الرز</span><span class="dt"></span><span class="pr">ربع 12 · نصف 20 · حبة 40 ر.س</span></div><div class="it"><span class="nm">دجاج شواية سادة</span><span class="dt"></span><span class="pr">ربع 8 · نصف 15 · حبة 30 ر.س</span></div><div class="it"><span class="nm">نفر رز بخاري - بشاور</span><span class="dt"></span><span class="pr">7 ر.س</span></div><div class="it"><span class="nm">نفر رز مبهر - مشكل</span><span class="dt"></span><span class="pr">7 ر.س</span></div></div><div class="cat"><div class="cat-title">الفحم والمضغوط</div><div class="it"><span class="nm">دجاج على الفحم مع الرز</span><span class="dt"></span><span class="pr">نصف 21 · حبة 42 ر.س</span></div><div class="it"><span class="nm">دجاج على الفحم سادة</span><span class="dt"></span><span class="pr">نصف 16 · حبة 32 ر.س</span></div><div class="it"><span class="nm">دجاج مضغوط</span><span class="dt"></span><span class="pr">نصف 21 · حبة 42 ر.س</span></div><div class="it"><span class="nm">نفر لحم مضغوط</span><span class="dt"></span><span class="pr">40 ر.س</span></div></div><div class="cat"><div class="cat-title">الإيدامات (صغير / كبير)</div><div class="it"><span class="nm">مشكل خضار</span><span class="dt"></span><span class="pr">5 / 7 ر.س</span></div><div class="it"><span class="nm">مصقعة</span><span class="dt"></span><span class="pr">5 / 7 ر.س</span></div><div class="it"><span class="nm">ملوخية</span><span class="dt"></span><span class="pr">5 / 7 ر.س</span></div><div class="it"><span class="nm">عدس</span><span class="dt"></span><span class="pr">5 / 7 ر.س</span></div><div class="it"><span class="nm">بامية</span><span class="dt"></span><span class="pr">5 / 7 ر.س</span></div><div class="it"><span class="nm">إيدام دجاج</span><span class="dt"></span><span class="pr">7 / 12 ر.س</span></div><div class="it"><span class="nm">إيدام لحم</span><span class="dt"></span><span class="pr">10 / 15 ر.س</span></div><div class="it"><span class="nm">مشكل فرن</span><span class="dt"></span><span class="pr">5 / 7 ر.س</span></div><div class="it"><span class="nm">معكرونة</span><span class="dt"></span><span class="pr">5 / 7 ر.س</span></div></div><div class="cat"><div class="cat-title">المشويات</div><div class="it"><span class="nm">نفر أوصال لحم</span><span class="dt"></span><span class="pr">20 ر.س</span></div><div class="it"><span class="nm">نفر شيش طاووق</span><span class="dt"></span><span class="pr">18 ر.س</span></div><div class="it"><span class="nm">نفر مشكل</span><span class="dt"></span><span class="pr">20 ر.س</span></div><div class="it"><span class="nm">فيليه سمك</span><span class="dt"></span><span class="pr">20 ر.س</span></div><div class="it"><span class="nm">نفر كباب لحم</span><span class="dt"></span><span class="pr">20 ر.س</span></div><div class="it"><span class="nm">نفر كباب دجاج</span><span class="dt"></span><span class="pr">18 ر.س</span></div><div class="it"><span class="nm">ريش</span><span class="dt"></span><span class="pr">25 ر.س</span></div></div><div class="cat"><div class="cat-title">مقبلات وسلطات (صغير / كبير)</div><div class="it"><span class="nm">حمص</span><span class="dt"></span><span class="pr">4 / 6 ر.س</span></div><div class="it"><span class="nm">متبل</span><span class="dt"></span><span class="pr">4 / 6 ر.س</span></div><div class="it"><span class="nm">سلطة أمريكي</span><span class="dt"></span><span class="pr">4 / 6 ر.س</span></div><div class="it"><span class="nm">ورق عنب</span><span class="dt"></span><span class="pr">4 / 6 ر.س</span></div><div class="it"><span class="nm">صحن مقبلات</span><span class="dt"></span><span class="pr">6 ر.س</span></div><div class="it"><span class="nm">طحينة</span><span class="dt"></span><span class="pr">2 ر.س</span></div></div><div class="cat"><div class="cat-title">الحلا والمشروبات</div><div class="it"><span class="nm">بسبوسة</span><span class="dt"></span><span class="pr">4 ر.س</span></div><div class="it"><span class="nm">كنافة بالقشطة</span><span class="dt"></span><span class="pr">8 ر.س</span></div><div class="it"><span class="nm">كنافة بالجبن</span><span class="dt"></span><span class="pr">10 ر.س</span></div><div class="it"><span class="nm">كنافة بالنوتيلا</span><span class="dt"></span><span class="pr">10 ر.س</span></div><div class="it"><span class="nm">كنافة جبن وقشطة</span><span class="dt"></span><span class="pr">10 ر.س</span></div><div class="it"><span class="nm">حلا شعرية</span><span class="dt"></span><span class="pr">3 ر.س</span></div><div class="it"><span class="nm">حلا أوريو</span><span class="dt"></span><span class="pr">3 ر.س</span></div><div class="it"><span class="nm">مهلبية - جلي</span><span class="dt"></span><span class="pr">2 ر.س</span></div><div class="it"><span class="nm">مشروب غازي</span><span class="dt"></span><span class="pr">3 ر.س</span></div><div class="it"><span class="nm">زبادي</span><span class="dt"></span><span class="pr">2 ر.س</span></div></div></div><div class="foot"><div>الأصناف والأسعار من المنيو المطبوع المنشور في قوقل ماب — نموذج تجريبي يُراجع مع المحل.</div><div class="ph">للطلب: 0112137788</div></div></div></div>
+<script type="application/json" id="menu-data">{"name":"مطعم شروق المدينة البخاري","tagline":"بخاري · شواية · مضغوط · مشويات","phone":"0112137788","address":"طريق العزيزية الفرعي، العزيزية، الرياض","note":"الأصناف والأسعار من المنيو المطبوع المنشور في قوقل ماب — نموذج تجريبي يُراجع مع المحل.","colors":{"primary":"#8c2f27","accent":"#d4a437"},"logo":"","categories":[{"title":"الشواية","photo":"","items":[{"name":"دجاج شواية مع الرز","detail":"","price":"ربع 12 · نصف 20 · حبة 40 ر.س","id":"i2"},{"name":"دجاج شواية سادة","detail":"","price":"ربع 8 · نصف 15 · حبة 30 ر.س","id":"i3"},{"name":"نفر رز بخاري - بشاور","detail":"","price":"7 ر.س","id":"i4"},{"name":"نفر رز مبهر - مشكل","detail":"","price":"7 ر.س","id":"i5"}],"id":"c1"},{"title":"الفحم والمضغوط","photo":"","items":[{"name":"دجاج على الفحم مع الرز","detail":"","price":"نصف 21 · حبة 42 ر.س","id":"i7"},{"name":"دجاج على الفحم سادة","detail":"","price":"نصف 16 · حبة 32 ر.س","id":"i8"},{"name":"دجاج مضغوط","detail":"","price":"نصف 21 · حبة 42 ر.س","id":"i9"},{"name":"نفر لحم مضغوط","detail":"","price":"40 ر.س","id":"i10"}],"id":"c6"},{"title":"الإيدامات (صغير / كبير)","photo":"","items":[{"name":"مشكل خضار","detail":"","price":"5 / 7 ر.س","id":"i12"},{"name":"مصقعة","detail":"","price":"5 / 7 ر.س","id":"i13"},{"name":"ملوخية","detail":"","price":"5 / 7 ر.س","id":"i14"},{"name":"عدس","detail":"","price":"5 / 7 ر.س","id":"i15"},{"name":"بامية","detail":"","price":"5 / 7 ر.س","id":"i16"},{"name":"إيدام دجاج","detail":"","price":"7 / 12 ر.س","id":"i17"},{"name":"إيدام لحم","detail":"","price":"10 / 15 ر.س","id":"i18"},{"name":"مشكل فرن","detail":"","price":"5 / 7 ر.س","id":"i19"},{"name":"معكرونة","detail":"","price":"5 / 7 ر.س","id":"i20"}],"id":"c11"},{"title":"المشويات","photo":"","items":[{"name":"نفر أوصال لحم","detail":"","price":"20 ر.س","id":"i22"},{"name":"نفر شيش طاووق","detail":"","price":"18 ر.س","id":"i23"},{"name":"نفر مشكل","detail":"","price":"20 ر.س","id":"i24"},{"name":"فيليه سمك","detail":"","price":"20 ر.س","id":"i25"},{"name":"نفر كباب لحم","detail":"","price":"20 ر.س","id":"i26"},{"name":"نفر كباب دجاج","detail":"","price":"18 ر.س","id":"i27"},{"name":"ريش","detail":"","price":"25 ر.س","id":"i28"}],"id":"c21"},{"title":"مقبلات وسلطات (صغير / كبير)","photo":"","items":[{"name":"حمص","detail":"","price":"4 / 6 ر.س","id":"i30"},{"name":"متبل","detail":"","price":"4 / 6 ر.س","id":"i31"},{"name":"سلطة أمريكي","detail":"","price":"4 / 6 ر.س","id":"i32"},{"name":"ورق عنب","detail":"","price":"4 / 6 ر.س","id":"i33"},{"name":"صحن مقبلات","detail":"","price":"6 ر.س","id":"i34"},{"name":"طحينة","detail":"","price":"2 ر.س","id":"i35"}],"id":"c29"},{"title":"الحلا والمشروبات","photo":"","items":[{"name":"بسبوسة","detail":"","price":"4 ر.س","id":"i37"},{"name":"كنافة بالقشطة","detail":"","price":"8 ر.س","id":"i38"},{"name":"كنافة بالجبن","detail":"","price":"10 ر.س","id":"i39"},{"name":"كنافة بالنوتيلا","detail":"","price":"10 ر.س","id":"i40"},{"name":"كنافة جبن وقشطة","detail":"","price":"10 ر.س","id":"i41"},{"name":"حلا شعرية","detail":"","price":"3 ر.س","id":"i42"},{"name":"حلا أوريو","detail":"","price":"3 ر.س","id":"i43"},{"name":"مهلبية - جلي","detail":"","price":"2 ر.س","id":"i44"},{"name":"مشروب غازي","detail":"","price":"3 ر.س","id":"i45"},{"name":"زبادي","detail":"","price":"2 ر.س","id":"i46"}],"id":"c36"}]}</script>
+</body>
+</html>
